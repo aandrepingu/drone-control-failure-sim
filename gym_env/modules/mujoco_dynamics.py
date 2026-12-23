@@ -2,8 +2,8 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 
-from sim.core.sim_module import SimModule
-from sim.core.state import ActuatorState, DynamicsState, WindState
+from gym_env.core.sim_module import SimModule
+from gym_env.core.state import ActuatorState, DynamicsState, WindState
 
 
 class MujocoDynamicsModule(SimModule):

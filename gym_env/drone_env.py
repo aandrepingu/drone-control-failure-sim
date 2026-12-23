@@ -6,14 +6,12 @@ import mujoco.viewer
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 
-from sim.controllers.quadrotor_pid import QuadrotorPIDController
-from sim.core.sim_loop import SimLoop
-from sim.core.state import *
-from sim.modules.control import ControlModule
-from sim.modules.fault import FaultModule
-from sim.modules.mujoco_dynamics import MujocoDynamicsModule
-from sim.modules.sensors import SensorModule
-from sim.modules.wind import WindModule
+from gym_env.core.sim_loop import SimLoop
+from gym_env.core.state import *
+from gym_env.modules.fault import FaultModule
+from gym_env.modules.mujoco_dynamics import MujocoDynamicsModule
+from gym_env.modules.sensors import SensorModule
+from gym_env.modules.wind import WindModule
 from sim.sim_config import SimConfig
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"

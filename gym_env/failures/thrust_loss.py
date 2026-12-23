@@ -1,4 +1,4 @@
-from sim.failures.base import Failure
+from gym_env.failures.base import Failure
 
 class ThrustLoss(Failure):
     """

@@ -1,7 +1,7 @@
 import numpy as np
 
-from sim.core.sim_module import SimModule
-from sim.core.state import DynamicsState, WindState
+from gym_env.core.sim_module import SimModule
+from gym_env.core.state import DynamicsState, WindState
 
 
 class WindModule(SimModule):
