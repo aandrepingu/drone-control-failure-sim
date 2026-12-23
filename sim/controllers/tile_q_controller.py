@@ -105,8 +105,8 @@ class PlanarTileQController(BaseController):
         alpha: float = 0.20,
         gamma: float = 0.98,
         epsilon: float = 0.25,
-        delta_thrust_levels: tuple[float, ...] = (-0.35, 0.0, 0.35),
-        pitch_cmd_levels: tuple[float, ...] = (-0.12, 0.0, 0.12),
+        delta_thrust_levels: tuple[float, ...] = (-0.35, -0.15, 0.0, 0.15, 0.35),
+        pitch_cmd_levels: tuple[float, ...] = (-0.12, -0.06, 0.0, 0.06, 0.12),
         init_q: float = 0.0,
         training: bool = True,
     ):
@@ -118,7 +118,7 @@ class PlanarTileQController(BaseController):
         self.epsilon = epsilon
         self.training = training
 
-        # Discrete grid of (delta_thrust, pitch_cmd) pairs (default 3x3 = 9 actions)
+        # Discrete grid of (delta_thrust, pitch_cmd) pairs (default 5x5 = 25 actions)
         thrust_levels = np.asarray(delta_thrust_levels, dtype=np.float32)
         pitch_levels = np.asarray(pitch_cmd_levels, dtype=np.float32)
         self.action_table = np.array(
