@@ -1,9 +1,9 @@
 import mujoco
 import numpy as np
 
-from sim.controllers.base import BaseController
-from sim.core.sim_module import SimModule
-from sim.core.state import ActuatorState, ControlTargets, SensorData
+from controllers.base import BaseController
+from gym_env.core.sim_module import SimModule
+from gym_env.core.state import ActuatorState, ControlTargets, SensorData
 
 
 class ControlModule(SimModule):
