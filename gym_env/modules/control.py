@@ -1,7 +1,7 @@
 import mujoco
 import numpy as np
 
-from sim.controllers.base import BaseController
+from controllers.base import BaseController
 from gym_env.core.sim_module import SimModule
 from gym_env.core.state import ActuatorState, ControlTargets, SensorData
 

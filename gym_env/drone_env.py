@@ -12,7 +12,7 @@ from gym_env.modules.fault import FaultModule
 from gym_env.modules.mujoco_dynamics import MujocoDynamicsModule
 from gym_env.modules.sensors import SensorModule
 from gym_env.modules.wind import WindModule
-from sim.sim_config import SimConfig
+from gym_env.sim_config import SimConfig
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 

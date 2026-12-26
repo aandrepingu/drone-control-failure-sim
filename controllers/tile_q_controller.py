@@ -2,7 +2,7 @@ import os
 
 import numpy as np
 
-from sim.controllers.base import BaseController
+from controllers.base import BaseController
 
 
 class TileCoder:
@@ -105,8 +105,8 @@ class PlanarTileQController(BaseController):
         alpha: float = 0.20,
         gamma: float = 0.98,
         epsilon: float = 0.25,
-        delta_thrust_levels: tuple[float, ...] = (-0.35, -0.15, 0.0, 0.15, 0.35),
-        pitch_cmd_levels: tuple[float, ...] = (-0.12, -0.06, 0.0, 0.06, 0.12),
+        delta_thrust_levels: tuple[float, ...] =(-0.40, -0.08, 0, 0.08, 0.40),
+        pitch_cmd_levels: tuple[float, ...] =(-0.15, -0.03, 0, 0.03, 0.15),
         init_q: float = 0.0,
         training: bool = True,
     ):

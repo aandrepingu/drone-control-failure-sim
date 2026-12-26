@@ -6,7 +6,7 @@ from collections import deque
 import numpy as np
 
 from gym_env.drone_env import DroneEnv, load_model
-from sim.controllers.tile_q_controller import PlanarTileQController
+from controllers.tile_q_controller import PlanarTileQController
 
 
 def _lerp(a: float, b: float, t: float) -> float:

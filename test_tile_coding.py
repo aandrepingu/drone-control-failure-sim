@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from gym_env.drone_env import DroneEnv, load_model
-from sim.controllers.tile_q_controller import PlanarTileQController, TileCoder
+from controllers.tile_q_controller import PlanarTileQController, TileCoder
 
 
 class TestTileCodingV2(unittest.TestCase):

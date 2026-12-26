@@ -4,8 +4,8 @@ import os
 import numpy as np
 
 from gym_env.drone_env import DroneEnv, load_model
-from sim.controllers.quadrotor_pid import QuadrotorPIDController
-from sim.controllers.tile_q_controller import PlanarTileQController
+from controllers.quadrotor_pid import QuadrotorPIDController
+from controllers.tile_q_controller import PlanarTileQController
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Evaluate drone controller in MuJoCo viewer")
