@@ -3,3 +3,6 @@ gymnasium==1.3.0
 mujoco-python-viewer
 numpy
 scipy
+pandas
+pyarrow
+matplotlib

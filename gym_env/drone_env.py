@@ -405,6 +405,8 @@ class DroneEnv(gym.Env):
     def _get_info(self) -> dict:
         dyn = self.state_board.dynamics_state
         target = self.state_board.control_targets.target_pos
+        fault = self.state_board.fault_status
+
         dx = float(dyn.position[0] - target[0])
         dy = float(dyn.position[1] - target[1])
         ez = float(dyn.position[2] - target[2])
@@ -415,7 +417,14 @@ class DroneEnv(gym.Env):
                 + dy * np.cos(self.episode_start_yaw)
             )
         )
+        fault_triggered = bool(
+            fault.fault_active
+            and fault.fault_start_time >= 0
+            and self.sim_timestamp >= fault.fault_start_time
+        )
+
         return {
+            # Existing keys (preserved for train_planar_q.py compatibility)
             "pos": dyn.position.copy(),
             "target_pos": target.copy(),
             "ex": dx,
@@ -424,6 +433,20 @@ class DroneEnv(gym.Env):
             "lat_drift": lat_drift,
             "pitch": float(dyn.euler_angles[1]),
             "roll": float(dyn.euler_angles[0]),
+            # Ground-truth kinematics & clock
+            "sim_time": self.sim_timestamp / 1000.0,
+            "true_pos": dyn.position.copy(),
+            "true_vel": dyn.linear_velocity.copy(),
+            "true_euler": dyn.euler_angles.copy(),
+            "true_rates": dyn.angular_velocity.copy(),
+            # Actuator, fault, wind, and termination diagnostics
+            "actual_motor_thrusts": self.state_board.actuator_state.motor_thrusts.copy(),
+            "fault_active": bool(fault.fault_active),
+            "fault_triggered": fault_triggered,
+            "fault_start_time": float(fault.fault_start_time) / 1000.0 if fault.fault_start_time else np.nan,
+            "actuator_effectiveness": fault.actuator_effectiveness.copy(),
+            "wind_force": self.state_board.wind_state.force.copy(),
+            "is_crashed": self._is_crashed(),
         }
 
     def close(self):

@@ -3,9 +3,10 @@ import os
 
 import numpy as np
 
-from gym_env.drone_env import DroneEnv, load_model
 from controllers.quadrotor_pid import QuadrotorPIDController
 from controllers.tile_q_controller import PlanarTileQController
+from gym_env.drone_env import DroneEnv, load_model
+from telemetry import TelemetryLogger
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Evaluate drone controller in MuJoCo viewer")
@@ -21,6 +22,12 @@ if __name__ == "__main__":
         type=str,
         default="checkpoints/planar_pitch_thrust_best.npz",
         help="Path to trained weights file for tile_q controller",
+    )
+    parser.add_argument(
+        "--log",
+        type=str,
+        default="logs/planar_tile_q_5x5.parquet",
+        help="Path to parquet telemetry logs",
     )
     parser.add_argument(
         "--no-render",
@@ -82,6 +89,13 @@ if __name__ == "__main__":
     min_dist = float(info.get("dist", np.inf))
     max_lat_drift = float(info.get("lat_drift", 0.0))
 
+    logger = TelemetryLogger(
+        controller_name="planar_tile_q_learning",
+        dt=0.02,
+        metadata={"seed": 42},
+    )
+    logger.start_episode(0)
+
     try:
         while not (done or truncated):
             if env.sim_loop.viewer and not env.sim_loop.viewer.is_running():
@@ -95,6 +109,7 @@ if __name__ == "__main__":
             steps_survived += 1
             min_dist = min(min_dist, float(info.get("dist", np.inf)))
             max_lat_drift = max(max_lat_drift, float(info.get("lat_drift", 0.0)))
+            logger.log_step(obs, action, reward, target_state, info, done, truncated)
 
         final_dist = float(info.get("dist", 0.0))
         print(
@@ -103,5 +118,7 @@ if __name__ == "__main__":
             f"Min Dist: {min_dist:.3f}m | Final Dist: {final_dist:.3f}m | "
             f"Max Lateral Drift: {max_lat_drift:.2e}m"
         )
+        logger.save(args.log)
+        print(logger.summary())
     finally:
         env.close()
