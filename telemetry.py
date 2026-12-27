@@ -16,6 +16,38 @@ class TelemetryLogger:
     not present in `info`, so it works immediately with your current DroneEnv.
     """
 
+    UNITS: dict[str, str] = {
+        "sim_time": "s",
+        "x": "m",
+        "y": "m",
+        "z": "m",
+        "target_x": "m",
+        "target_y": "m",
+        "target_z": "m",
+        "err_x": "m",
+        "err_y": "m",
+        "err_z": "m",
+        "pos_error": "m",
+        "lat_drift": "m",
+        "vx": "m/s",
+        "vy": "m/s",
+        "vz": "m/s",
+        "roll": "rad",
+        "pitch": "rad",
+        "yaw": "rad",
+        "target_yaw": "rad",
+        "p": "rad/s",
+        "q": "rad/s",
+        "r": "rad/s",
+        "m0": "N",
+        "m1": "N",
+        "m2": "N",
+        "m3": "N",
+        "wind_fx": "N",
+        "wind_fy": "N",
+        "wind_fz": "N",
+    }
+
     def __init__(
         self,
         controller_name: str,
@@ -135,14 +167,18 @@ class TelemetryLogger:
             "episodes": int(df["episode"].nunique()),
             "mean_steps": float(df.groupby("episode")["step"].count().mean()),
             "mean_total_reward": float(df.groupby("episode")["reward"].sum().mean()),
-            "mean_min_pos_error": float(df.groupby("episode")["pos_error"].min().mean()),
+            "mean_min_pos_error": float(
+                df.groupby("episode")["pos_error"].min().mean()
+            ),
             "mean_final_pos_error": float(
                 df.groupby("episode")["pos_error"].last().mean()
             ),
             "hover_pos_error_std": float(tail["pos_error"].std()),
             "hover_mean_abs_pitch": float(tail["pitch"].abs().mean()),
             "hover_mean_abs_q": float(tail["q"].abs().mean()),
-            "mean_action_delta": float(action_deltas.mean()) if len(action_deltas) else 0.0,
+            "mean_action_delta": float(action_deltas.mean())
+            if len(action_deltas)
+            else 0.0,
         }
 
     def save(self, path: str | Path, also_csv: bool = False) -> Path:

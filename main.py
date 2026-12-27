@@ -9,7 +9,9 @@ from gym_env.drone_env import DroneEnv, load_model
 from telemetry import TelemetryLogger
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Evaluate drone controller in MuJoCo viewer")
+    parser = argparse.ArgumentParser(
+        description="Evaluate drone controller in MuJoCo viewer"
+    )
     parser.add_argument(
         "--controller",
         type=str,
